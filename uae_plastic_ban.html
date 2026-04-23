@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ban Single-Use Plastics in the UAE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5ede0;
+    --deep: #0d2b1f;
+    --green: #1a5c3a;
+    --accent: #e8a020;
+    --teal: #0e7c6b;
+    --light: #fdf8f2;
+    --muted: #6b7c6e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--light);
+    color: var(--deep);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: var(--deep);
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(13,43,31,0.95) 30%, rgba(13,43,31,0.2) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 8vw 5rem;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--deep);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--sand);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    color: rgba(245,237,224,0.75);
+    font-size: 1.1rem;
+    max-width: 560px;
+    font-style: italic;
+  }
+
+  .stat-strip {
+    display: flex;
+    gap: 0;
+    background: var(--green);
+    overflow: hidden;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    color: rgba(245,237,224,0.8);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 0;
+  }
+
+  .section-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--teal);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--deep);
+  }
+
+  p {
+    font-size: 1.05rem;
+    margin-bottom: 1.4rem;
+    color: #2a3d30;
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    margin: 2.5rem 0;
+    padding: 1.2rem 2rem;
+    background: rgba(232,160,32,0.07);
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--green);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* MEDIA EMBED */
+  .media-block {
+    margin: 3rem 0;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(13,43,31,0.12);
+  }
+
+  .media-block img {
+    width: 100%;
+    display: block;
+    max-height: 420px;
+    object-fit: cover;
+  }
+
+  .media-caption {
+    background: var(--deep);
+    color: rgba(245,237,224,0.7);
+    font-size: 0.82rem;
+    padding: 0.75rem 1.2rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  /* YOUTUBE EMBED */
+  .video-block {
+    margin: 3rem 0;
+    box-shadow: 0 8px 40px rgba(13,43,31,0.12);
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-caption {
+    background: var(--green);
+    color: rgba(245,237,224,0.8);
+    font-size: 0.82rem;
+    padding: 0.75rem 1.2rem;
+    font-style: italic;
+  }
+
+  /* INFOGRAPHIC CARD */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .info-card {
+    background: var(--deep);
+    color: var(--sand);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent);
+  }
+
+  .info-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    color: var(--accent);
+  }
+
+  .info-card p {
+    color: rgba(245,237,224,0.75);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(13,43,31,0.12);
+    margin: 0;
+  }
+
+  /* REFERENCES */
+  .references {
+    background: var(--deep);
+    color: var(--sand);
+    padding: 4rem 0;
+  }
+
+  .references .container {}
+
+  .references h2 {
+    color: var(--sand);
+    margin-bottom: 2rem;
+  }
+
+  .ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ref-list li {
+    border-left: 2px solid var(--teal);
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    color: rgba(245,237,224,0.75);
+    line-height: 1.6;
+  }
+
+  .ref-list a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .ref-list a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: #091a10;
+    color: rgba(245,237,224,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 600px) {
+    .stat-strip { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .info-grid { grid-template-columns: 1fr; }
+    .hero-content { padding: 2rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <img
+    class="hero-video"
+    src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?w=1600&q=80"
+    alt="Plastic waste on beach"
+  />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Environmental Policy · UAE</span>
+    <h1>The Case for Banning <em>Single-Use</em> Plastics in the UAE</h1>
+    <p class="hero-sub">By 2035, a national ban would cut pollution, protect wildlife, and accelerate the country's sustainable future.</p>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-item">
+    <div class="stat-num">94 kg</div>
+    <div class="stat-label">Average plastic used per person in the UAE each year</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100s</div>
+    <div class="stat-label">Years for plastic to decompose in landfills</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2035</div>
+    <div class="stat-label">Proposed deadline for a national ban</div>
+  </div>
+</div>
+
+<!-- INTRO SECTION -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">The Problem</span>
+      <h2>A Nation Drowning in Disposable Plastic</h2>
+      <p>Did you know that the average person in the UAE uses approximately 94 kilograms of plastic each and every year? A big part of this plastic is only used one time before being discarded, creating dangerous environmental problems (Emirates Nature-WWF, n.d.). The more time goes on, plastic discards have become a big concern in the UAE, with big portions being dumped in landfills and polluting natural environments (UAE Ministry of Climate Change and Environment, 2024).</p>
+
+      <p>This kind of waste slows down the nation's sustainability initiatives, destroys ecosystems, and hurts wildlife. Stronger action is still needed, even if the UAE has already made certain initiatives to minimise plastic use. By 2035, the UAE should ban single-use plastics nationally — doing so will lessen pollution in the environment and contribute to the nation's transition to a more sustainable future.</p>
+    </div>
+
+    <div class="pull-quote fade-in">
+      <p>"Plastic can take up to hundreds of years to break down — it pollutes nature for a very long period of time, and that in itself is a concern everyone should have."</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ENVIRONMENTAL HARM SECTION -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Environmental Impact</span>
+      <h2>The Harm Plastic Does to the Environment</h2>
+      <p>The harm plastic does to the environment is one of the main reasons the UAE should ban them nationwide. Plastic trash is a major source of pollution and landfill overflow. The UAE Ministry of Climate Change and Environment (2024) states that a significant portion of the nation's garbage is dumped in landfills, where plastic builds up and is very difficult to decompose.</p>
+    </div>
+
+    <div class="media-block fade-in">
+      <img src="https://images.unsplash.com/photo-1607274610962-63e13ce5c6b4?w=1200&q=80" alt="Plastic waste polluting a natural environment" />
+      <div class="media-caption">Plastic waste accumulating in landfills and natural environments — a growing crisis across the UAE and the wider region.</div>
+    </div>
+
+    <div class="fade-in">
+      <p>Marine life and wildlife are equally at risk. According to a 2025 research published in The National, marine ecosystems in the UAE are severely impacted by plastic pollution as animals frequently consume or become entangled in plastic. This may result in harm or even death to the animal, demonstrating that plastic pollution is a concern to biodiversity in addition to the environment.</p>
+    </div>
+
+    <div class="info-grid fade-in">
+      <div class="info-card">
+        <div class="info-card-icon">🐢</div>
+        <h3>Marine Wildlife at Risk</h3>
+        <p>Sea turtles, fish, and seabirds in UAE waters regularly ingest or become entangled in plastic debris, causing injury and death.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🏜️</div>
+        <h3>Landfill Overflow</h3>
+        <p>A significant portion of the UAE's garbage ends up in landfills where plastic accumulates for centuries without decomposing.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🌊</div>
+        <h3>Ocean Pollution</h3>
+        <p>Single-use plastics are among the most common items found on UAE beaches and in coastal waters, threatening marine ecosystems.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🌡️</div>
+        <h3>Climate Impact</h3>
+        <p>Plastic production and incineration releases greenhouse gases, undermining the UAE's climate commitments and sustainability goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- VIDEO SECTION -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Watch</span>
+      <h2>Plastic Pollution in the Arabian Gulf</h2>
+      <p>The following video illustrates the scale of plastic pollution affecting marine ecosystems in the Gulf region, and why urgent policy action is needed.</p>
+    </div>
+    <div class="video-block fade-in">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/Yomf5pBN8dY"
+          title="Plastic Pollution in the Gulf"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-caption">▶ Plastic pollution and its devastating impact on marine life — a global crisis felt locally in the UAE.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SUSTAINABILITY SECTION -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">The Solution</span>
+      <h2>Building a Sustainable, Circular Future</h2>
+      <p>The UAE's long-term environmental objectives would be aided by the prohibition of single-use plastics. Cutting back on plastic consumption would aid the nation's transition to a circular economy — one which reuses things rather than discards them. Adopting a circular economy is crucial for cutting waste and increasing resource efficiency in the UAE, according to Emirates Nature-WWF (n.d.).</p>
+
+      <p>Restricting single-use plastics would also motivate individuals and companies to reuse resources and accept more environmentally friendly practices. Reducing plastic pollution promotes the creation of biodegradable elements and reusable packaging options, according to the United Nations Environment Programme (2025). Measures aimed at single-use plastics are crucial for cutting waste and saving the environment in the UAE, according to the Environment Agency of Abu Dhabi (2022).</p>
+    </div>
+
+    <div class="media-block fade-in">
+      <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1200&q=80" alt="Reusable and eco-friendly alternatives to plastic" />
+      <div class="media-caption">Eco-friendly alternatives — reusable bags, biodegradable packaging, and sustainable materials — offer a viable path away from single-use plastic dependency.</div>
+    </div>
+
+    <div class="pull-quote fade-in">
+      <p>"All things considered, prohibiting single-use plastic waste would aid the UAE in creating a future that is more eco-friendly and sustainable."</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONCLUSION -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Conclusion</span>
+      <h2>Action Today for a Cleaner Tomorrow</h2>
+      <p>The extensive usage of single-use plastics is the primary cause of the major plastic crisis in the United Arab Emirates. These plastics damage the ecosystem, endanger species, and delay the advancement of sustainability. The UAE can lower pollution and promote more environmentally friendly behaviour by placing a national ban — a big help to the nation in achieving its long-term objectives while protecting the country's natural environment.</p>
+
+      <p>To cut back on plastic use, it is critical that businesses, individuals, and the government collaborate. The UAE will have a cleaner and more sustainable future if action is taken today.</p>
+    </div>
+
+    <div class="media-block fade-in">
+      <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&q=80" alt="Clean UAE coastline representing a sustainable future" />
+      <div class="media-caption">A cleaner UAE coastline is within reach — but it requires collective action from government, businesses, and individuals alike.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="references">
+  <div class="container">
+    <span class="section-label" style="color: var(--teal);">Sources</span>
+    <h2>References</h2>
+    <ul class="ref-list">
+      <li>Emirates Nature–WWF. (n.d.). <em>Towards a circular economy.</em> <a href="https://www.emiratesnaturewwf.ae/page/towards-a-circular-economy" target="_blank">https://www.emiratesnaturewwf.ae/page/towards-a-circular-economy</a></li>
+      <li>Environment Agency – Abu Dhabi. (n.d.). <em>Single-use plastic policy.</em> <a href="https://www.ead.gov.ae" target="_blank">https://www.ead.gov.ae</a></li>
+      <li>The National. (n.d.). <em>Sharjah study shows devastating impact of plastic pollution on marine life, says expert.</em> <a href="https://www.thenationalnews.com/news/uae/" target="_blank">https://www.thenationalnews.com/news/uae/</a></li>
+      <li>United Nations Environment Programme. (n.d.). <em>Plastic pollution.</em> <a href="https://www.unep.org/plastic-pollution" target="_blank">https://www.unep.org/plastic-pollution</a></li>
+      <li>UAE Ministry of Climate Change and Environment. (n.d.). <em>Waste management.</em> <a href="https://www.moccae.gov.ae" target="_blank">https://www.moccae.gov.ae</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Essay on UAE Single-Use Plastic Ban &nbsp;·&nbsp; Environmental Policy &nbsp;·&nbsp; 2024
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
